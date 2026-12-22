@@ -1,0 +1,90 @@
+<div class="grid-container">
+  <ejs-grid
+    [dataSource]="gridData"
+    [allowPaging]="true"
+    [allowSorting]="true"
+    [allowFiltering]="true"
+    [editSettings]="{
+      allowAdding: true,
+      allowEditing: true,
+      allowDeleting: true
+    }"
+    [toolbar]="['Add', 'Edit', 'Delete', 'Update', 'Cancel', 'Search']"
+    [pageSettings]="{ pageSize: 20 }"
+    (dataStateChange)="handleDataStateChange($event)"
+    (dataSourceChanged)="handleDataSourceChanged($event)"
+    height="450"
+  >
+    <e-columns>
+      <e-column
+        field="TransactionID"
+        headerText="Transaction ID"
+        width="130"
+        type="number"
+        textAlign="Right"
+        [isPrimaryKey]="true"
+        [validationRules]="{ required: true, number: true, min: 1 }"
+      ></e-column>
+      <e-column
+        field="CustomerName"
+        headerText="Customer Name"
+        width="140"
+        [validationRules]="{ required: true }"
+      ></e-column>
+      <e-column
+        field="OrderDate"
+        headerText="Order Date"
+        format="yyyy-MM-dd"
+        editType="datepickeredit"
+        type="date"
+        width="140"
+        [validationRules]="{ required: true }"
+      ></e-column>
+      <e-column
+        field="Country"
+        headerText="Country"
+        width="120"
+        [validationRules]="{ required: true }"
+      ></e-column>
+      <e-column
+        field="ProductName"
+        headerText="Product"
+        width="140"
+        [validationRules]="{ required: true }"
+      ></e-column>
+      <e-column field="Category" headerText="Category" width="140"></e-column>
+      <e-column
+        field="Quantity"
+        headerText="Quantity"
+        width="90"
+        type="number"
+        textAlign="Right"
+        editType="numericedit"
+      ></e-column>
+      <e-column
+        field="UnitPrice"
+        headerText="Unit Price"
+        width="120"
+        textAlign="Right"
+        format="C2"
+        editType="numericedit"
+      ></e-column>
+      <e-column
+        field="TotalAmount"
+        headerText="Total Amount"
+        width="140"
+        textAlign="Right"
+        format="C2"
+        editType="numericedit"
+        [validationRules]="{ required: true, number: true, min: 0 }"
+      ></e-column>
+      <e-column
+        field="PaymentMethod"
+        headerText="Payment Method"
+        width="140"
+        [validationRules]="{ required: true }"
+      ></e-column>
+      <e-column field="OrderStatus" headerText="Status" width="120"></e-column>
+    </e-columns>
+  </ejs-grid>
+</div>
